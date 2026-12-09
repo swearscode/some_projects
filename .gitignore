@@ -1,0 +1,24 @@
+
+# Node modules
+node_modules/
+
+# Electron cache
+*.asar
+*.log
+
+# Tailwind CSS output
+style.css
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# Electron Builder / packaging
+dist/
+release/
+build/
+
+# Data files (optional if sensitive)
+data/activities.json
+activities_export.csv
+activities_backup.json
