@@ -1,0 +1,64 @@
+.canvas-container {
+  width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  /* 1. High-End Blueprint Grid (Minor & Major lines) */
+  /* Minor Grid Lines */
+  background-image: 
+    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    /* Major Grid Lines */
+    linear-gradient(rgba(255, 255, 255, 0.06) 2px, transparent 2px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.06) 2px, transparent 2px);
+  
+  background-size: 25px 25px, 25px 25px, 125px 125px, 125px 125px;
+  background-color: transparent; /* Allows global mesh gradient to show through */
+}
+
+/* 2. The Vignette Mask: Fades the edges for focus */
+.canvas-container::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    circle, 
+    transparent 20%, 
+    rgba(15, 23, 42, 0.4) 100%
+  );
+  z-index: 2;
+}
+
+/* 3. The SVG Overlay for Connections */
+.connection-layer {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1; /* Sits above grid, but below .node */
+  pointer-events: none; /* Crucial: allows clicking nodes through SVG */
+}
+
+/* 4. Zoom/Pan Container (If you implement zooming) */
+.canvas-content {
+  position: absolute;
+  width: 5000px; /* Large virtual space */
+  height: 5000px;
+  transform-origin: 0 0;
+  will-change: transform;
+}
+
+/* 5. Utility: Selection Marquee */
+.selection-marquee {
+  position: absolute;
+  border: 1px solid var(--primary);
+  background-color: rgba(99, 102, 241, 0.1);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 100;
+}

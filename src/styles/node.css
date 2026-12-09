@@ -1,0 +1,90 @@
+/* --- Connection Lines (SVG) --- */
+.connection-path {
+  fill: none;
+  stroke: var(--primary); /* Indigo base */
+  stroke-width: 2;
+  stroke-linecap: round;
+  
+  /* 1. The Glowing Effect */
+  filter: drop-shadow(0 0 4px rgba(99, 102, 241, 0.4));
+  
+  /* 2. Professional "Flow" Animation */
+  stroke-dasharray: 10, 10;
+  animation: dash-flow 30s linear infinite;
+  
+  transition: stroke 0.3s ease, stroke-width 0.3s ease;
+}
+
+/* 3. Hovering/Active Line State */
+.connection-path:hover, 
+.connection-path.active {
+  stroke: #fff; /* Brighten to white on hover */
+  stroke-width: 3;
+  filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.8));
+}
+
+/* 4. Smooth Flow Animation */
+@keyframes dash-flow {
+  from {
+    stroke-dashoffset: 200;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* --- Connection Point (Dots) --- */
+.port {
+  width: 10px;
+  height: 10px;
+  background: var(--glass-bg);
+  border: 1.5px solid var(--primary);
+  border-radius: 50%;
+  cursor: crosshair;
+  transition: var(--transition);
+}
+
+.port:hover {
+  background: var(--primary);
+  transform: scale(1.3);
+  box-shadow: 0 0 10px var(--primary);
+}
+
+
+input[type="text"], 
+input[type="number"], 
+textarea {
+  /* ... keep your previous properties ... */
+  
+  /* 1. CRITICAL: Visibility Fixes */
+  color: #ffffff !important;         /* Force white text */
+  caret-color: var(--primary);       /* The blinking cursor becomes indigo */
+  background: rgba(0, 0, 0, 0.2);    /* Slightly darker base for better contrast */
+  
+  /* 2. Refined Border for Dark Mode */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  
+  /* 3. Text Rendering */
+  font-smoothing: antialiased;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 4. Ensure placeholder is visible but muted */
+input::placeholder {
+  color: rgba(255, 255, 255, 0.4) !important;
+}
+
+/* 5. Highlight color when user selects text */
+input::selection {
+  background: var(--primary);
+  color: #ffffff;
+}
+
+/* 6. Autofill Fix (Prevents yellow background on saved passwords) */
+input:-webkit-autofill,
+input:-webkit-autofill:hover, 
+input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #ffffff;
+  -webkit-box-shadow: 0 0 0px 1000px var(--bg-dark) inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
