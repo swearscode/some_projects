@@ -1,0 +1,24 @@
+
+---
+
+### ✅ `.gitignore`
+
+```gitignore
+# dependencies
+/node_modules
+
+# misc
+.DS_Store
+.env
+.env.local
+.env.*.local
+.vscode
+.idea
+
+# logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# system
+Thumbs.db
